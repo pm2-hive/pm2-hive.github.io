@@ -8,7 +8,9 @@ last_modified_at: 2026-07-03
 
 ## Max Memory Threshold Auto Reload
 
-PM2 allows to reload (auto fallback to restart if not in cluster) an application based on a memory limit/ Please note that the PM2 internal worker (which checks memory), starts every 30 seconds, so you may have to wait a bit before your process gets restarted automatically after reaching the memory threshold.
+By default, PM2 checks each process's memory usage every 30 seconds. If a check finds that a process exceeds `max_memory_restart`, PM2 reloads it in cluster mode or restarts it in fork mode.
+
+The process does not need to stay above the limit for 30 seconds. A brief spike between checks can go unnoticed.
 
 CLI:
 
